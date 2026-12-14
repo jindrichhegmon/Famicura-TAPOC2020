@@ -106,5 +106,28 @@ $('gAdmin').onsubmit = async (e) => {
 };
 start();
 </script>
+<!-- jhn-autor: jednotná patička s autorem – stejná ve všech aplikacích (od 14. 12. 2026). Neměnit jen v jedné aplikaci. -->
+<script>
+(function () {
+  function jhnAutor() {
+    if (!document.body || document.querySelector('footer.jhn-autor')) return;
+    var s = document.createElement('style');
+    s.textContent = 'footer.jhn-autor{display:block;clear:both;box-sizing:border-box;width:100%;margin:28px 0 0;padding:14px 12px calc(14px + env(safe-area-inset-bottom,0px));text-align:center;font:500 13px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:inherit;border-top:1px solid rgba(128,128,128,.35)}'
+      + 'footer.jhn-autor .jhn-autor-jmeno{font-size:15px;font-weight:700;letter-spacing:.01em}'
+      + 'footer.jhn-autor .jhn-autor-stitek{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7}'
+      + 'footer.jhn-autor .jhn-autor-adresa{opacity:.85}'
+      + '@media print{footer.jhn-autor{display:none!important}}';
+    document.head.appendChild(s);
+    var f = document.createElement('footer');
+    f.className = 'jhn-autor';
+    f.setAttribute('role', 'contentinfo');
+    f.innerHTML = '<div class="jhn-autor-stitek">Autor aplikace</div>'
+      + '<div class="jhn-autor-jmeno">Ing. Jindřich Hegmon</div>'
+      + '<div class="jhn-autor-adresa">Křivoklát 31, 270 23 Křivoklát · IČO: 75187868 · © 2026</div>';
+    document.body.appendChild(f);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', jhnAutor); else jhnAutor();
+})();
+</script>
 </body>
 </html>
