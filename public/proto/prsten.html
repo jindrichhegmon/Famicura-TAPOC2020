@@ -89,6 +89,9 @@
       + 'footer.jhn-autor .jhn-autor-jmeno{font-size:15px;font-weight:700;letter-spacing:.01em}'
       + 'footer.jhn-autor .jhn-autor-stitek{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7}'
       + 'footer.jhn-autor .jhn-autor-adresa{opacity:.85}'
+      + '@media screen and (max-width:760px){footer.jhn-autor{margin-top:16px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));font-size:10px;font-weight:400;line-height:1.45;border-top-color:rgba(128,128,128,.2)}'
+      + 'footer.jhn-autor .jhn-autor-stitek,footer.jhn-autor .jhn-autor-jmeno{display:inline;font-size:10px;font-weight:400;letter-spacing:0;text-transform:none;opacity:.65}'
+      + 'footer.jhn-autor .jhn-autor-stitek::after{content:": "}footer.jhn-autor .jhn-autor-adresa{opacity:.65}}'
       + '@media print{footer.jhn-autor{display:none!important}}';
     document.head.appendChild(s);
     var f = document.createElement('footer');
